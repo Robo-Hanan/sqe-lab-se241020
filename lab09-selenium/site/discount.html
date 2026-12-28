@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>SQE Portal - Discount Calculator</title></head>
+<body>
+  <h1>Discount Calculator</h1>
+  <label>Bill amount (Rs.) <input id="amount" type="text"></label><br><br>
+  <button id="calculate" type="button" onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+  <script>
+    function calculate() {
+      var text = document.getElementById("amount").value.trim();
+      var result = document.getElementById("result");
+      // only digits are allowed: no sign, no decimal point, no letters
+      if (!/^[0-9]+$/.test(text) || parseInt(text, 10) <= 0) {
+        result.textContent = "Enter a valid amount";
+        return;
+      }
+      var amount = parseInt(text, 10);
+      var percent = 0;
+      if (amount >= 5000) {
+        percent = 10;
+      } else if (amount >= 1000) {
+        percent = 5;
+      }
+      var discount = Math.floor(amount * percent / 100); // rounded down
+      result.textContent = "Payable: Rs. " + (amount - discount);
+    }
+  </script>
+</body>
+</html>

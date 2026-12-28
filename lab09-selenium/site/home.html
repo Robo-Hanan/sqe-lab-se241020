@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>SQE Portal - Home</title></head>
+<body>
+  <h1>Student Portal</h1>
+  <div id="content">Loading...</div>
+  <a href="login.html">Logout</a>
+  <script>
+    // the welcome message appears after 2 seconds, like a slow server
+    setTimeout(function () {
+      document.getElementById("content").innerHTML =
+        '<p id="welcome">Welcome, student</p>';
+    }, 2000);
+  </script>
+</body>
+</html>

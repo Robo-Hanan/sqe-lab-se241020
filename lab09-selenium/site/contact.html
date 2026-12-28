@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>SQE Portal - Contact Us</title></head>
+<body>
+  <h1>Contact Us</h1>
+  <label>Name <input id="name" type="text"></label><br><br>
+  <label>Email <input name="email" type="text"></label><br><br>
+  <label>Message<br><textarea class="message-box" rows="4" cols="40"></textarea></label><br><br>
+  <button type="button" onclick="sendForm()">Send</button>
+  <p id="status"></p>
+  <div id="result"></div>
+  <a href="about.html">About Us</a>
+  <script>
+    function sendForm() {
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementsByName("email")[0].value.trim();
+      var text = document.querySelector(".message-box").value.trim();
+      var status = document.getElementById("status");
+      var result = document.getElementById("result");
+      result.innerHTML = "";
+      if (name === "" || email === "" || text === "") {
+        status.textContent = "All fields are required";
+      } else if (email.indexOf("@") < 1) {
+        // @ must come after at least one character
+        status.textContent = "Enter a valid email";
+      } else {
+        status.textContent = "Sending...";
+        // the thank-you message appears after a short delay
+        setTimeout(function () {
+          status.textContent = "";
+          result.innerHTML = '<p id="thanks">Thank you, ' + name + '</p>';
+        }, 1500);
+      }
+    }
+  </script>
+</body>
+</html>

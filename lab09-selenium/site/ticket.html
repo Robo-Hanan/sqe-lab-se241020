@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>SQE Portal - Ticket Booking</title></head>
+<body>
+  <h1>Ticket Booking</h1>
+  <p>Each seat costs Rs. 500. A booking can have 1 to 5 seats.</p>
+  <label>Customer name <input id="customerName" type="text"></label><br><br>
+  <label>Number of seats <input id="seats" type="number" min="1" max="5"></label><br><br>
+  <label>Promo code (optional) <input id="promo" type="text"></label><br><br>
+  <button id="book" type="button" onclick="book()">Book</button>
+  <p id="result"></p>
+  <script>
+    var SEAT_PRICE = 500;
+    var MIN_SEATS = 1;
+    var MAX_SEATS = 5;
+
+    function book() {
+      var name = document.getElementById("customerName").value.trim();
+      var seatsText = document.getElementById("seats").value.trim();
+      var promo = document.getElementById("promo").value.trim();
+      var result = document.getElementById("result");
+
+      if (name === "") {
+        result.textContent = "Name is required";
+        return;
+      }
+      var seats = Number(seatsText);
+      if (seatsText === "" || !Number.isInteger(seats)
+          || seats < MIN_SEATS || seats > MAX_SEATS) {
+        result.textContent = "Seats must be between 1 and 5";
+        return;
+      }
+      if (promo !== "" && promo !== "SAVE10") {
+        result.textContent = "Invalid promo code";
+        return;
+      }
+      var total = seats * SEAT_PRICE;
+      if (promo === "SAVE10") {
+        total = total - total / 10;
+      }
+      result.textContent = "Booked. Total: Rs. " + total;
+    }
+  </script>
+</body>
+</html>

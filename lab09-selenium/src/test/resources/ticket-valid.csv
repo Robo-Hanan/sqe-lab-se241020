@@ -1,0 +1,7 @@
+name,seats,promo,expectedResult
+Ayesha,1,"",Booked. Total: Rs. 500
+Ayesha,3,"",Booked. Total: Rs. 1500
+Ayesha,5,"",Booked. Total: Rs. 2500
+Bilal,1,SAVE10,Booked. Total: Rs. 450
+Bilal,2,SAVE10,Booked. Total: Rs. 900
+Bilal,5,SAVE10,Booked. Total: Rs. 2250

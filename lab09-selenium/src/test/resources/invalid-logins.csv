@@ -1,0 +1,5 @@
+username,password,expectedMessage
+student,wrong,Invalid username or password
+admin,sqe123,Invalid username or password
+"",sqe123,Username and password are required
+student,"",Username and password are required

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>SQE Portal - Login</title></head>
+<body>
+  <h1>Login</h1>
+  <label>Username <input id="username" type="text"></label><br><br>
+  <label>Password <input name="password" type="password"></label><br><br>
+  <button class="btn-login" onclick="login()">Sign In</button>
+  <p id="message"></p>
+  <script>
+    function login() {
+      var u = document.getElementById("username").value;
+      var p = document.getElementsByName("password")[0].value;
+      var m = document.getElementById("message");
+      if (u === "" || p === "") {
+        m.textContent = "Username and password are required";
+      } else if (u === "student" && p === "sqe123") {
+        window.location.href = "home.html";
+      } else {
+        m.textContent = "Invalid username or password";
+      }
+    }
+  </script>
+</body>
+</html>

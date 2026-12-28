@@ -1,0 +1,11 @@
+name,seats,promo,expectedMessage
+"",2,"",Name is required
+"   ",2,"",Name is required
+"",0,WRONG,Name is required
+Ayesha,0,"",Seats must be between 1 and 5
+Ayesha,6,"",Seats must be between 1 and 5
+Ayesha,-1,"",Seats must be between 1 and 5
+Ayesha,"","",Seats must be between 1 and 5
+Ayesha,2.5,"",Seats must be between 1 and 5
+Ayesha,2,SAVE20,Invalid promo code
+Ayesha,2,save10,Invalid promo code
